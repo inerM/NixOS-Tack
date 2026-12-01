@@ -1,0 +1,6 @@
+keys:
+  - &me age19epqwjthpm7mvw0ca88x7wg9j6png88m66e45thl55u5ml6mjvxqe9z7al
+creation_rules:
+  - path_regex: secrets/[^/]+\.yaml$
+    key_groups:
+      - age: [*me]

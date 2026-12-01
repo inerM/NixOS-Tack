@@ -1,0 +1,43 @@
+[tack]
+type = "fetch"
+
+# Both CLI binaries come from this release.
+[shorturls]
+tack-release = "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-{path}"
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable"
+
+[inputs.wrappers]
+url = "github:BirdeeHub/nix-wrapper-modules"
+
+# The wrapper library used its own Nixpkgs lib in the original lock.
+[inputs.wrappers-nixpkgs]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.preservation]
+url = "github:nix-community/preservation"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.quickshell-config]
+url = "git+https://codeberg.org/inerM/quickshell"
+
+# Parked source for experiments. The potato session selects Niri.
+[inputs.umbriel]
+url = "github:noctalia-dev/umbriel/cachix"
+
+[inputs.tack-arm64]
+type = "fixed"
+url = "tack-release:arm64"
+unpack = "file"
+
+[inputs.tack-amd64]
+type = "fixed"
+url = "tack-release:amd64"
+unpack = "file"
+
+[inputs.luciole]
+url = "github:noctalia-dev/luciole/cachix"
+

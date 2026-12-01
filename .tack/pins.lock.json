@@ -1,0 +1,103 @@
+{
+  "$declared": {
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "preservation": "github:nix-community/preservation",
+    "quickshell-config": "git+https://codeberg.org/inerM/quickshell",
+    "sops-nix": "github:Mic92/sops-nix",
+    "tack-amd64": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-amd64",
+    "tack-arm64": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-arm64",
+    "umbriel": "github:noctalia-dev/umbriel/cachix",
+    "wrappers": "github:BirdeeHub/nix-wrapper-modules",
+    "wrappers-nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable"
+  },
+  "flake-compat": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "flake-compat",
+    "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+    "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+    "lastModified": 1767039857
+  },
+  "luciole": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "luciole",
+    "rev": "27d64dc1a54dba8854e60cbd6b96655d193828f5",
+    "narHash": "sha256-HzjQNEitflB9I1R2IQQBQx9NElItT3J2yCdVuOlVbPg=",
+    "lastModified": 1796001553
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "fe13242281a67641c0102cdb1087f0ebe586c7df",
+    "narHash": "sha256-zp8ToDMnqZcu4o4IH9pdwXFXGp7yLm/M0dEnNWnyd7I=",
+    "lastModified": 1792094642,
+    "public": true
+  },
+  "preservation": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "preservation",
+    "rev": "93416f4614ad2dfed5b0dcf12f27e57d27a5ab11",
+    "narHash": "sha256-mMI9IanU+Xw+pVogD2oT0I2kTmvz2Un/Apc5+CwUpEY=",
+    "lastModified": 1757436102,
+    "public": true
+  },
+  "quickshell-config": {
+    "type": "git",
+    "url": "https://codeberg.org/inerM/quickshell",
+    "ref": "refs/heads/main",
+    "rev": "a424ec138f620cbb0acfec58f7051d7bc13f2899",
+    "narHash": "sha256-LGajqDgU9c4hx8PvrnK9ejuzzrbpBquVq595b+yUibI=",
+    "lastModified": 1794748643,
+    "revCount": 25
+  },
+  "sops-nix": {
+    "type": "github",
+    "owner": "Mic92",
+    "repo": "sops-nix",
+    "rev": "b18e01ce148eb3efff5de2f2d3181ca53b2b2a54",
+    "narHash": "sha256-GoOvpdsjO5hqZuO6T6ok9u6sJEjO0iPli2zRr9oNUNw=",
+    "lastModified": 1793657466,
+    "public": true
+  },
+  "tack-amd64": {
+    "type": "fixed",
+    "url": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-amd64",
+    "sha256": "sha256-yv7vsGRsnwYOVlGop8ZdK8EroY2qQoqeW9stsild9NQ=",
+    "unpack": "file"
+  },
+  "tack-arm64": {
+    "type": "fixed",
+    "url": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-arm64",
+    "sha256": "sha256-j/aX2tL6rPFRphhLmcTwffbA45hmsQZhtw+j77nx0bg=",
+    "unpack": "file"
+  },
+  "umbriel": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "umbriel",
+    "rev": "20b5fcea7912c77034084415384495a44b23bfe9",
+    "narHash": "sha256-ny9ucCoeACFyiwXF3HgVSuJ67GDISB3dr2Ii51/fFl8=",
+    "lastModified": 1796043431
+  },
+  "wrappers": {
+    "type": "github",
+    "owner": "BirdeeHub",
+    "repo": "nix-wrapper-modules",
+    "rev": "c47afa63f372912adf4e33e1aad551e761484250",
+    "narHash": "sha256-rJDstXPviP6rXKj6/54/nzn/O87PhDB76saJ6BrHwOY=",
+    "lastModified": 1792946983,
+    "public": true
+  },
+  "wrappers-nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "5adc50831c259f87faeb09ddf930d43597197473",
+    "narHash": "sha256-Q/8KLB6jNfpaUN1HAedE/u/Et9feE/zYSsutBLKrCFk=",
+    "lastModified": 1792506237,
+    "public": true
+  }
+}
