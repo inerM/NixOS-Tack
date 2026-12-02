@@ -1,4 +1,4 @@
-{ pkgs, project, wrappers, ... }:
+{ pkgs, project, wrappers, packagesFor, ... }:
 {
   wrappersModules.kitty = {
     config,
@@ -15,8 +15,12 @@
         lib.optionals (config.shell != "") [config.shell]
       );
 
-      env.FONTCONFIG_FILE = toString (config.pkgs.makeFontsConf {
+      env.FONTCONFIG_FILE = toString (let
+         p = packagesFor config.pkgs.stdenv.hostPlatform.system;
+      in config.pkgs.makeFontsConf {
         fontDirectories = [
+          p.sf-pro
+          p.sf-mono
           config.pkgs.ibm-plex
           config.pkgs.nerd-fonts.space-mono 
           config.pkgs.nerd-fonts.symbols-only
@@ -33,10 +37,10 @@
         background_tint = 0.50;
                  
         font_size = 10;
-        font_family = "SpaceMono Nerd Font Mono";
-        bold_font = ''family="IBM Plex Mono" style=Bold'';
-        italic_font = ''family="IBM Plex Mono" style=Italic'';
-        bold_italic_font = ''family="IBM Plex Mono" style="Bold Italic"'';
+        font_family = "SF Mono";
+#        bold_font = ''family="IBM Plex Mono" style=Bold'';
+#        italic_font = ''family="IBM Plex Mono" style=Italic'';
+#        bold_italic_font = ''family="IBM Plex Mono" style="Bold Italic"'';
         
         allow_remote_control = "yes";
         shell_integration = "enabled";

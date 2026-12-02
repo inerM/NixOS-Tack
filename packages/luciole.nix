@@ -159,27 +159,14 @@ in {
         pkgs.xdg-desktop-portal-gtk
       ];
     
-      config = {
-        common = {
+      config = pkgs.lib.genAttrs
+        [ "common" "niri" "umbriel" ]
+        (_: {
           "org.freedesktop.impl.portal.FileChooser" = [
             "luciole"
             "gtk"
           ];
-        };
-    
-        niri = {
-          "org.freedesktop.impl.portal.FileChooser" = [
-            "luciole"
-            "gtk"
-          ];
-        };
-    
-        umbriel = {
-          "org.freedesktop.impl.portal.FileChooser" = [
-            "luciole"
-            "gtk"
-          ];
-      };
+       });
     };
   };
 }

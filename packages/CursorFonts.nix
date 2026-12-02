@@ -1,7 +1,12 @@
 {
-  nixosModules.fonts = {pkgs, ...}: {
+  nixosModules.fonts = {pkgs, ...}: let
+     p = packagesFor pkgs.stdenv.hostPlatform.system;
+   in
+    {
     # fonts
     fonts.packages = with pkgs; [
+      p.sf-pro
+      p.sf-mono
       ibm-plex
       (google-fonts.override {fonts = ["Space Grotesk" "Newsreader" "Instrument Serif"];})
       nerd-fonts.space-mono # terminal / code with Nerd glyphs
@@ -16,9 +21,9 @@
     fonts.fontconfig = {
       enable = true;
       defaultFonts = {
-        sansSerif = ["Space Grotesk" "Noto Sans CJK JP"];
+        sansSerif = ["SF Pro"];
         serif = ["IBM Plex Serif"];
-        monospace = ["IBM Plex Mono"];     
+        monospace = ["SF Mono"];     
         emoji = ["Noto Color Emoji"];
       };
     };

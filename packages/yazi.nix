@@ -198,7 +198,6 @@ let
     };
   in pkgs.yazi.override {settings = {inherit theme;};};
 in {
-  in {
   packages.yazi = themedYazi pkgs;
 
   nixosModules.app-yazi = { pkgs, ... }: {

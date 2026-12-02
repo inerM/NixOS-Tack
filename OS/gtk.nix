@@ -103,7 +103,7 @@
       [Settings]
       gtk-theme-name = ${themeName}
       gtk-icon-theme-name = ${iconThemeName}
-      gtk-font-name = IBM Plex Sans 11
+      gtk-font-name = SF Pro 11
       gtk-application-prefer-dark-theme = 1
     '';
 
@@ -124,7 +124,7 @@
       "xdg/gtk-4.0/settings.ini".text = ''
         [Settings]
         gtk-icon-theme-name = ${iconThemeName}
-        gtk-font-name = IBM Plex Sans 11
+        gtk-font-name = SF Pro 11
         gtk-application-prefer-dark-theme = 1
       '';
 
@@ -142,7 +142,7 @@
 
           settings = {
             "org/gnome/desktop/interface" = {
-              font-name = "IBM Plex Sans 11";
+              font-name = "SF Pro 11";
               gtk-theme = themeName;
               icon-theme = iconThemeName;
               color-scheme = "prefer-dark";
