@@ -9,10 +9,12 @@ let
 
   quickshellExe = lib.getExe (packagesFor system).quickshell;
   launcher = action: "spawn ${quickshellExe} ipc call launcher ${action}";
+
   once = action: { inherit action; repeat = false; };
   wallpaper = pkgs.writeShellScript "umbriel-wallpaper" ''
     exec ${lib.getExe pkgs.swaybg} -i ${lib.escapeShellArg (toString project.wallpaper)} -m fill
   '';
+
   screenshot = pkgs.writeShellScript "umbriel-screenshot" ''
     set -eu
     dir="$HOME/Pictures/Screenshots"
@@ -26,7 +28,9 @@ let
       screen) ${lib.getExe pkgs.grim} "$file" ;;
     esac
     ${pkgs.wl-clipboard}/bin/wl-copy --type image/png < "$file"
+    ${lib.getExe pkgs.libnotify} -a Screenshot -i "$file" "Screen captured" "copied to clipboard" || true
   '';
+
   workspaceBinds = lib.listToAttrs (lib.concatMap (n: let
     key = if n == 10 then "0" else toString n;
     ws = toString n;
@@ -34,6 +38,7 @@ let
     { name = "Mod+${key}"; value = "workspace-switch ${ws}"; }
     { name = "Mod+Shift+${key}"; value = "column-move-to-workspace ${ws}"; }
   ]) (lib.range 1 10));
+
   defaults = (pkgs.formats.toml {}).generate "umbriel-defaults.toml" {
     general = {
       show_cheatsheet = false;
@@ -74,7 +79,7 @@ let
       text_primary = project.theme.base05;
       accent_primary = project.theme.base05;
       warning = project.theme.base07;
-      shadow = "${project.theme.base00}80";
+      shadow = "#000000B0";
       border = { focused = project.theme.base05; unfocused = project.theme.base02; };
       overview = { background_tint = "#00000000"; workspace_background = "#00000000"; badge = "#00000000"; };
     };
@@ -136,14 +141,19 @@ let
       dim_unfocused.enabled = false;
       layers.enabled = false;
     };
-    hot_corners.top_left.enabled = false;
+
+    hot_corners.top_left.enabled = true;
     window_rule = [
       { opacity = 1.0; blur = false; }
       { match.is_focused = true; shadow = true; }
       { match.app_id = "^kitty$"; blur = true; }
       { match.app_id = "^dev\.noctalia\.luciole-chooser$"; default_floating = true; default_floating_size = { width = 0.55; height = 0.70; }; blur = true; }
       { match.app_id = "^helium$"; default_maximize = true; }
+
+      { match.is_alone = true ; default_maximize = true ; }
+      
     ];
+    
     keybinds = {
       "Mod+Space" = once (launcher "apps");
       "Mod+Alt+Space" = once (launcher "files");
@@ -180,7 +190,7 @@ let
       "Mod+WheelUp" = "window-focus-right";
       "Mod+Ctrl+WheelDown" = "workspace-next";
       "Mod+Ctrl+WheelUp" = "workspace-previous";
-      Print = once "spawn ${screenshot} region";
+      "Print" = once "spawn ${screenshot} region";
       "Ctrl+Print" = once "spawn ${screenshot} screen";
       "Alt+Print" = once "spawn ${screenshot} region";
     } // workspaceBinds;
@@ -188,12 +198,15 @@ let
 in {
   packages.umbriel = umbriel;
   nixosModules.umbriel = { lib, ... }: {
+
     hardware.graphics.enable = lib.mkDefault true;
     security.polkit.enable = lib.mkDefault true;
+
     environment.systemPackages = [ umbriel ];
     services.displayManager.sessionPackages = [ umbriel ];
     systemd.packages = [ umbriel ];
     systemd.user.services.umbriel = { restartIfChanged = false; enableDefaultPath = false; };
+
     environment.etc."xdg/umbriel/defaults.toml".source = defaults;
     environment.etc."xdg/umbriel/config.toml".text = ''
       [include]
@@ -202,6 +215,7 @@ in {
       [include.optional]
       files = ["~/.config/umbriel/override.toml"]
     '';
+
     xdg.portal = {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];

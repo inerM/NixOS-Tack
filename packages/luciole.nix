@@ -74,6 +74,7 @@ let
       chooser_start_folder = "last";
       chooser_directories_first = true;
       chooser_sort_by = "modified";
+      chooser_sort_descending = false;
 
       # Thumbnail cache
       thumbnail_policy = "local";

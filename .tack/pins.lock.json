@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "luciole": "github:noctalia-dev/luciole/cachix",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "preservation": "github:nix-community/preservation",
     "quickshell-config": "git+https://codeberg.org/inerM/quickshell",
@@ -10,21 +11,18 @@
     "wrappers": "github:BirdeeHub/nix-wrapper-modules",
     "wrappers-nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable"
   },
-  "flake-compat": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "flake-compat",
-    "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-    "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-    "lastModified": 1767039857
-  },
   "luciole": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "luciole",
-    "rev": "27d64dc1a54dba8854e60cbd6b96655d193828f5",
-    "narHash": "sha256-HzjQNEitflB9I1R2IQQBQx9NElItT3J2yCdVuOlVbPg=",
-    "lastModified": 1796001553
+    "rev": "ae974b98f667d22dfe687f9f1e1eebd67d90e3a6",
+    "narHash": "sha256-idGpYztYlBHLFvRak6YOLez4c3+036441LWFjAj3fC8=",
+    "lastModified": 1796618435,
+    "archive": {
+      "hash": "sha256-AO9pgHFT9iLGYyI96WNJyK5D8tOCGA+2D6Og2KXYikk=",
+      "outHash": "sha256-H6NZxWJl7H0ThZAZkm5b2bXE6fnJOXG1/tEkSADZsCk="
+    },
+    "public": true
   },
   "nixpkgs": {
     "type": "github",
@@ -47,11 +45,10 @@
   "quickshell-config": {
     "type": "git",
     "url": "https://codeberg.org/inerM/quickshell",
-    "ref": "refs/heads/main",
-    "rev": "a424ec138f620cbb0acfec58f7051d7bc13f2899",
-    "narHash": "sha256-LGajqDgU9c4hx8PvrnK9ejuzzrbpBquVq595b+yUibI=",
-    "lastModified": 1794748643,
-    "revCount": 25
+    "ref": "HEAD",
+    "rev": "b923870d09ee02b9adca06225bb3ffe4362a29da",
+    "narHash": "sha256-aeyRSCYeTyrfLQMhw/S0WIuOEQwwzVo0XQd4gqVAmM8=",
+    "lastModified": 1797686351
   },
   "sops-nix": {
     "type": "github",
@@ -78,9 +75,14 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "20b5fcea7912c77034084415384495a44b23bfe9",
-    "narHash": "sha256-ny9ucCoeACFyiwXF3HgVSuJ67GDISB3dr2Ii51/fFl8=",
-    "lastModified": 1796043431
+    "rev": "d8be2f4bf738a76b106488661d51af7b0291bde3",
+    "narHash": "sha256-yNs7eC8x8/JaOmlRSVY0gEnifVLTF1kh3l6CztssGSw=",
+    "lastModified": 1796610445,
+    "archive": {
+      "hash": "sha256-c95P0IlU9ASkOz8oG9idJ5BQF0RN4w6kCqTFZMhAZEo=",
+      "outHash": "sha256-LK1sezlm1ERgoaV1JzOeQuRuAwIWFOGCouMTEdcIhqs="
+    },
+    "public": true
   },
   "wrappers": {
     "type": "github",

@@ -1,14 +1,14 @@
 { pkgs, lib, project, wrapperLib, wrappers, ... }:
 {
   # Niri launches the terminal, which starts the complete Fish environment.
-  packages.desktop = wrappers.niri.wrap {
-    inherit pkgs;
-    imports = [project.wrappersModules.niri];
-    terminal = lib.getExe project.packages.terminal;
-    env = {
-      EDITOR = lib.getExe project.packages.helix;
-    };
-  };
+#  packages.desktop = wrappers.umbriel.wrap {
+ #   inherit pkgs;
+  #  imports = [project.wrappersModules.umbriel];
+   # terminal = lib.getExe project.packages.terminal;
+   # env = {
+    #  EDITOR = lib.getExe project.packages.helix;
+   # };
+ # };
 
   packages.terminal =
     (wrappers.kitty.apply {

@@ -31,16 +31,16 @@
 
       settings = {
         enable_audio_bell = "no";
-        background_opacity = 0.7;
+        background_opacity = 0.5;
 #        background_image = "${../assets/kitty-bg.png}";
 #       background_image_layout = "cscaled";
         background_tint = 0.50;
                  
         font_size = 10;
         font_family = "SF Mono";
-#        bold_font = ''family="IBM Plex Mono" style=Bold'';
-#        italic_font = ''family="IBM Plex Mono" style=Italic'';
-#        bold_italic_font = ''family="IBM Plex Mono" style="Bold Italic"'';
+        bold_font = ''family="SF Mono" style="Heavy"'';
+        italic_font = ''family="SF Mono" style="Light Italic"'';
+        bold_italic_font = ''family="SF Mono" style="Bold Italic"'';
         
         allow_remote_control = "yes";
         shell_integration = "enabled";
@@ -51,7 +51,7 @@
 
         cursor_trail = 10;
         cursor_trail_color = project.theme.base03;
-        cursor_trail_decay = "0.2 0.5";
+        cursor_trail_decay = "0.1 0.6";
 
         window_padding_width = 14;
         confirm_os_window_close = 0;

@@ -9,7 +9,7 @@ let
       ''
         # syntax highlighting
         set -g fish_color_normal       ${t.base06}
-        set -g fish_color_command      ${t.base06} --bold
+        set -g fish_color_command      ${t.base0B} --bold
         set -g fish_color_keyword      ${t.base07} --bold
         set -g fish_color_quote        ${t.base0C}
         set -g fish_color_param        ${t.base05}

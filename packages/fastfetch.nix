@@ -47,13 +47,13 @@ let
   config = {
     "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
 
-    logo = {
-          type = "kitty-direct";
-          source = "${../assets/maomao.png}";
-          width = 40;
-          height = 17;
-          padding = { top = 1; left = 2; right = 4; };
-      };
+#    logo = {
+#          type = "kitty-direct";
+#          source = "${../assets/maomao.png}";
+#          width = 40;
+#          height = 17;
+#          padding = { top = 1; left = 2; right = 4; };
+#      };
 
     display = {
       separator = ": ";
